@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mea-opt"
+version = "1.0.0"
+description = "Agent-ready ML workflow for optimizing PEMFC membrane electrode assemblies (power density and Pt utilization)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pandas>=2", "scikit-learn>=1.6",
+  "xgboost", "lightgbm", "catboost", "scikit-opt",
+]
+
+[project.optional-dependencies]
+ann = ["torch"]
+interpret = ["shap"]
+all = ["mea-opt[ann,interpret]"]
+
+[project.scripts]
+mea-opt = "mea_opt.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mea_opt"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "mea_opt/data"
